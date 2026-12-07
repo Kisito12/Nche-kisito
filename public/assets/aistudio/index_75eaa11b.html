@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="description" content="JT Studios: photo, video, logo, flyer and website creation.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JT Studios">
+  <meta property="og:title" content="JT Studios | Photo, video and design in Yaoundé">
+  <meta property="og:description" content="Photo shoots, event and birthday coverage, logos, flyers and websites in Yaoundé, Cameroon.">
+  <!-- When the site is online, also add these two lines with your real web address:
+       <meta property="og:url" content="https://YOUR-ADDRESS/">
+       <meta property="og:image" content="https://YOUR-ADDRESS/image/IMG_0613.JPG"> -->
+  <title>JT Studios</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0f'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23d4a73a' font-family='Arial'%3EJT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+   <!-- ========== SCROLL PROGRESS BAR ========== -->
+<div class="progress" id="progress"></div>
+  <nav class="nav">
+    <a class="logo" href="#top">
+      <!-- CHANGE THIS: write the name of your logo file inside the image folder -->
+      <img class="logo__img" src="image/IMG_0613.JPG" alt="JT Studios logo">
+      <span class="logo__text">JT<span class="logo__dot">.</span>STUDIOS</span>
+    </a>
+    <div class="menu">
+      <a href="#studio">About</a>
+      <a href="#services">Services</a>
+      <a href="#photo">Photo</a>
+      <a href="#video">Video</a>
+      <a href="#design">Design</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+      <a class="menu__book" href="booking.html">Book now</a>
+      <a href="#contact">Contact</a>
+      <a href="#behind">Behind</a>
+      <a href="#experience">Experience</a>
+      <a href="#profile">Profile</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <header class="hero" id="top">
+    <!-- The four hero photos are set in style.css (.slide--1 to .slide--4) -->
+    <div class="hero__bg">
+      <div class="slide slide--1 active"></div>
+      <div class="slide slide--2"></div>
+      <div class="slide slide--3"></div>
+      <div class="slide slide--4"></div>
+      <div class="slide slide--5"></div>
+      <div class="slide slide--6"></div>
+      <div class="slide slide--7"></div>
+      <div class="slide slide--8"></div>
+      <div class="slide slide--9"></div>
+    </div>
+    <div class="hero__content">
+      <h1>We shoot it. We edit it. We <em>design</em> it. We build it.</h1>
+      <p>JT Studios is a creative team for photo, video, logos, flyers and websites.</p>
+      <a class="btn btn--gold" href="#photo">See our work</a>
+      <a class="btn btn--line" href="booking.html">Book a session</a>
+    </div>
+    <div class="hero__dots" id="dots"></div>
+  </header>
+
+  <main>
+
+    <!-- ========== ABOUT ========== -->
+    <section class="section section--center reveal" id="studio">
+      <h2 class="section__title">About JT Studios</h2>
+      <p class="lead">JT Studios is a two-person creative team. One side shoots and edits the photos and videos. The other side designs the logos and flyers and builds the websites.</p>
+      <p class="lead">Because we handle everything under one roof, your brand looks and feels the same everywhere, from your logo to your video to your website.</p>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section class="section reveal" id="services">
+      <h2 class="section__title">What we do</h2>
+      <div class="services">
+        <div class="service">
+          <div class="service__icon">📷</div>
+          <h3>Photography</h3>
+          <p>Clean, sharp photos of your products, your people and your events.</p>
+        </div>
+        <div class="service">
+          <div class="service__icon">🎬</div>
+          <h3>Video Shooting &amp; Editing</h3>
+          <p>From filming to the final cut: promo clips, event videos and social media content.</p>
+        </div>
+        <div class="service">
+          <div class="service__icon">✏️</div>
+          <h3>Logo Design</h3>
+          <p>A logo that fits your business and is easy to recognise anywhere.</p>
+        </div>
+        <div class="service">
+          <div class="service__icon">🖼️</div>
+          <h3>Flyer Design</h3>
+          <p>Eye-catching flyers and posters for your promotions and events.</p>
+        </div>
+        <div class="service">
+          <div class="service__icon">💻</div>
+          <h3>Websites</h3>
+          <p>Modern websites that look good on phones and put your business online.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PHOTO GALLERY ========== -->
+    <!-- CHANGE THIS: for each photo, write the file name inside the image folder.
+         Write the SAME path in both data-src and src. Change the caption too. -->
+    <section class="section reveal" id="photo">
+      <h2 class="section__title">Photo</h2>
+      <div class="gallery">
+        <figure class="card" data-type="img" data-src="image/photo 1.jpg">
+          <img src="image/photo 1.jpg" alt="Photo 1">
+          <figcaption>Photo 1</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/photo 2.jpg">
+          <img src="image/photo 2.jpg" alt="Photo 2">
+          <figcaption>Photo 2</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/photo 3.jpg">
+          <img src="image/photo 3.jpg" alt="Photo 3">
+          <figcaption>Photo 3</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/photo 4._Corporate portraits…">
+          <img src="image/photo 4._Corporate portraits…" alt="Photo 4">
+          <figcaption>Photo 4</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/photo 5.jpg">
+          <img src="image/photo 5.jpg" alt="Photo 5">
+          <figcaption>Photo 5</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/photo 6.jpg">
+          <img src="image/photo 6.jpg" alt="Photo 6">
+          <figcaption>Photo 6</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== VIDEO GALLERY ========== -->
+    <!-- CHANGE THIS: for each video, write the file name inside the videos folder
+         in BOTH data-src and the video src. The poster is the thumbnail picture
+         (a photo inside the image folder). Change the caption too. -->
+    <section class="section reveal" id="video">
+      <h2 class="section__title">Video</h2>
+      <div class="gallery">
+        <figure class="card" data-type="video" data-src="videos/video-1.mp4">
+          <video src="videos/video-1.mp4" poster="image/video-1-thumb.jpg" muted playsinline preload="metadata"></video>
+          <figcaption>Video 1</figcaption>
+        </figure>
+        <figure class="card" data-type="video" data-src="videos/video-2.mp4">
+          <video src="videos/video-2.mp4" poster="image/video-2-thumb.jpg" muted playsinline preload="metadata"></video>
+          <figcaption>Video 2</figcaption>
+        </figure>
+        <figure class="card" data-type="video" data-src="videos/video-3.mp4">
+          <video src="videos/video-3.mp4" poster="image/video-3-thumb.jpg" muted playsinline preload="metadata"></video>
+          <figcaption>Video 3</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== DESIGN & WEB GALLERY ========== -->
+    <!-- CHANGE THIS: your logo, flyer and website pictures, inside the image folder -->
+    <section class="section reveal" id="design">
+      <h2 class="section__title">Design &amp; Web</h2>
+      <div class="gallery">
+        <figure class="card" data-type="img" data-src="image/soft extruded minimal logo.jpg">
+          <img src="image/Soft Extruded Minimal Logo.jpg" alt="Logo design">
+          <figcaption>Logo design</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/Cinematography Course Flyer _ Creative Videography Class Poster Design.jpg">
+          <img src="image/Cinematography Course Flyer _ Creative Videography Class Poster Design.jpg" alt="Flyer design">
+          <figcaption>Flyer design</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/Gadget Store Website Design _ Electronics & Gadget E-Commerce UI_UX.jpg">
+          <img src="image/Gadget Store Website Design _ Electronics & Gadget E-Commerce UI_UX.jpg" alt="Website build">
+          <figcaption>Website build</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========== HOW WE WORK ========== -->
+        <!-- ========== BEHIND THE SCENES ========== -->
+    <!-- CHANGE THIS: put your own photos in the image folder and write their names
+         (same path in data-src and src). Copy one <figure> block to add more. -->
+    <section class="section reveal" id="behind">
+      <h2 class="section__title">Behind the Scenes</h2>
+      <p class="section__intro">A look at how we work: the shoots, the edits and the design sessions.</p>
+      <div class="gallery">
+        <figure class="card" data-type="img" data-src="image/bts-1.jpg">
+          <img src="image/bts-1.jpg" alt="On set">
+          <figcaption>On set</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/bts-2.jpg">
+          <img src="image/bts-2.jpg" alt="Editing session">
+          <figcaption>Editing session</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/bts-3.jpg">
+          <img src="image/bts-3.jpg" alt="Lighting setup">
+          <figcaption>Lighting setup</figcaption>
+        </figure>
+        <figure class="card" data-type="img" data-src="image/bts-4.jpg">
+          <img src="image/bts-4.jpg" alt="Designing a logo">
+          <figcaption>Designing a logo</figcaption>
+        </figure>
+      </div>
+    </section>
+
+          <!-- ========== EXPERIENCE ========== -->
+    <!-- CHANGE THIS: write your real jobs, projects and years.
+         Copy one <div class="xp"> block to add more. -->
+    <section class="section reveal" id="experience">
+      <h2 class="section__title">Our Experience</h2>
+      <div class="timeline">
+        <div class="xp">
+          <div class="xp__card">
+            <span class="xp__date">20XX &ndash; Present</span>
+            <h3 class="xp__title">Your job or project title</h3>
+            <p class="xp__place">Company, client or place</p>
+            <p class="xp__text">Write one or two sentences about what you did and what came out of it.</p>
+            <span class="xp__who">Ghost</span>
+          </div>
+        </div>
+        <div class="xp">
+          <div class="xp__card">
+            <span class="xp__date">20XX &ndash; 20XX</span>
+            <h3 class="xp__title">Your job or project title</h3>
+            <p class="xp__place">Company, client or place</p>
+            <p class="xp__text">Write one or two sentences about what you did and what came out of it.</p>
+            <span class="xp__who">Partner</span>
+          </div>
+        </div>
+        <div class="xp">
+          <div class="xp__card">
+            <span class="xp__date">20XX</span>
+            <h3 class="xp__title">Your job or project title</h3>
+            <p class="xp__place">Company, client or place</p>
+            <p class="xp__text">Write one or two sentences about what you did and what came out of it.</p>
+            <span class="xp__who">Both</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROFILE ========== -->
+    <!-- CHANGE THIS: put each person's photo in the image folder (a square or
+         portrait photo works best), then write the file name in src. -->
+    <section class="section reveal" id="profile">
+      <h2 class="section__title">Our Profile</h2>
+      <div class="profiles">
+        <article class="profile">
+          <img class="profile__photo" src="image/profile-ghost.jpg" alt="Ghost">
+          <h3 class="profile__name">Ghost</h3>
+          <p class="profile__role">Web developer &amp; designer</p>
+          <p class="profile__bio">Write a short introduction here: who you are, where you are based and what you love building.</p>
+          <div class="tags">
+            <span class="tag">Websites</span>
+            <span class="tag">Logo design</span>
+            <span class="tag">Flyers</span>
+          </div>
+        </article>
+        <article class="profile">
+          <img class="profile__photo" src="image/profile-partner.jpg" alt="Partner">
+          <h3 class="profile__name">Partner</h3>
+          <p class="profile__role">Photographer &amp; video editor</p>
+          <p class="profile__bio">Write a short introduction here: who they are, what they shoot and what they love creating.</p>
+          <div class="tags">
+            <span class="tag">Photography</span>
+            <span class="tag">Video shooting</span>
+            <span class="tag">Video editing</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== TEAM ========== -->
+    <section class="section reveal" id="team">
+      <h2 class="section__title">The Team</h2>
+      <div class="team">
+        <div class="member">
+          <h3>Partner</h3>
+          <p>Photo shoots, video shooting and video editing. We do the shooting and editing together.</p>
+          <!-- CHANGE THIS: your partner's CV file name or link -->
+          <a class="cv-btn" href="partner-cv.pdf" download>⬇ Download CV</a>
+        </div>
+        <div class="member">
+          <h3>Ghost</h3>
+          <p>Websites, logo design and flyers. All the development and design work.</p>
+          <!-- CHANGE THIS: your CV file name or link -->
+          <a class="cv-btn" href="JT-studio-cv.pdf" download>⬇ Download CV</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <!-- Edit these answers so they match how you really work -->
+    <section class="section reveal" id="faq">
+      <h2 class="section__title">Questions we often get</h2>
+      <div class="faq">
+        <details>
+          <summary>How do I start a project with you?</summary>
+          <p>Send us a message on WhatsApp or use the form below. Tell us what you need and we will reply to talk about the next steps.</p>
+        </details>
+        <details>
+          <summary>How long does a project take?</summary>
+          <p>It depends on the project. A logo or flyer is usually quicker than a video or a website. Once we know what you need, we give you a clear time before we start.</p>
+        </details>
+        <details>
+          <summary>Can I ask for changes?</summary>
+          <p>Yes. After we show you the first version, you can ask for adjustments. We agree on how many rounds of changes before we start.</p>
+        </details>
+        <details>
+          <summary>How do I pay?</summary>
+          <p>We talk about the price and the way to pay after you tell us about your project, and before any work begins.</p>
+        </details>
+        <details>
+          <summary>Can you handle the full package?</summary>
+          <p>Yes. We can do your photos, videos, logo, flyers and website together, so everything matches. You can also order just one service.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section class="section reveal" id="contact">
+      <h2 class="section__title">Let&rsquo;s work together</h2>
+      <div class="contact">
+
+        <form class="form" id="contactForm">
+          <div class="form__group">
+            <label for="cname">Your name</label>
+            <input type="text" id="cname" name="name" required placeholder="Your name">
+          </div>
+          <div class="form__group">
+            <label for="cservice">What do you need?</label>
+            <select id="cservice" name="service">
+              <option>Photography</option>
+              <option>Video shooting / editing</option>
+              <option>Logo design</option>
+              <option>Flyer design</option>
+              <option>Website</option>
+              <option>The full package</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label for="cmsg">Your message</label>
+            <textarea id="cmsg" name="message" rows="4" required placeholder="Tell us a little about your project"></textarea>
+          </div>
+          <button type="submit" class="btn btn--gold">Send on WhatsApp</button>
+        </form>
+
+        <div class="info-list">
+          <div class="info">
+            <span class="info__icon">💬</span>
+            <div>
+              <strong>WhatsApp</strong>
+              <a data-wa href="#" target="_blank" rel="noopener">Chat with us</a>
+            </div>
+          </div>
+          <!-- CHANGE THIS: your real email address, in both places -->
+          <div class="info">
+            <span class="info__icon">✉️</span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:gemohjacquino639@gmail.com">gemohjacquino639@gmail.com</a>
+            </div>
+          </div>
+          <!-- CHANGE THIS: add your city, for example "Douala, Cameroon" -->
+          <div class="info">
+            <span class="info__icon">📍</span>
+            <div>
+              <strong>Location</strong>
+              <span class="info__text">Yaoundé, Cameroon</span>
+            </div>
+          </div>
+          <!-- CHANGE THIS: your real working hours -->
+          <div class="info">
+            <span class="info__icon">🕒</span>
+            <div>
+              <strong>Working hours</strong>
+              <span class="info__text">Mon &ndash; Sat, 8am &ndash; 6pm</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+   <!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+  <footer class="footer">
+    <!-- CHANGE THIS: same logo file name as in the menu -->
+    <img class="footer__logo" src="image/IMG_0613.JPG" alt="JT Studios logo">
+    <p>Photo &middot; Video &middot; Logos &middot; Flyers &middot; Websites</p>
+    <!-- CHANGE THIS: replace each # with your real page link -->
+    <div class="social">
+      <a href="https://www.instagram.com/jt_studio639?gwpx=Ym5iejNkYjdhZ2V1&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1CfedQ93aM/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@jt_studio639?_r=1&amp;_t=ZS-9Bs7igQqqav" target="_blank" rel="noopener">TikTok</a>
+      <a href="#" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <small>&copy; <span id="year"></span> JT Studios. All rights reserved.</small>
+  </footer>
+
+  <!-- ========== BOOK NOW BUTTON (sits beside the WhatsApp button) ========== -->
+  <a class="book-float" href="booking.html">Book now</a>
+
+  <!-- ========== BACK-TO-TOP BUTTON ========== -->
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+
+  <!-- ========== PHOTO / VIDEO VIEWER (pop-up) ========== -->
+  <div class="viewer" id="lb">
+    <button class="viewer__btn viewer__close" id="lbx" type="button" aria-label="Close">&times;</button>
+    <button class="viewer__btn viewer__prev" id="lbp" type="button" aria-label="Previous">&lsaquo;</button>
+    <button class="viewer__btn viewer__next" id="lbn" type="button" aria-label="Next">&rsaquo;</button>
+    <div class="viewer__media" id="lbbox"></div>
+    <div class="viewer__caption" id="lbcap"></div>
+  </div>
+
+  <script src="script.js?v=7"></script>
+  <script src="lang.js?v=7"></script>
+</body>
+</html>

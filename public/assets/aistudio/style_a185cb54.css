@@ -1,0 +1,1629 @@
+/* =====================================================================
+   JT STUDIOS: STYLESHEET
+   Each block below styles ONE part of the page.
+   Table of contents:
+     1.  Colours and base settings
+     2.  Logo
+     3.  Navigation bar and menu
+     4.  Hero (top banner with moving photos)
+     5.  Buttons
+     6.  Sections and titles
+     7.  About
+     8.  Services
+     9.  Photo, video and design galleries (cards)
+     10. How we work (steps)
+     11. Team
+     12. FAQ
+     13. Contact (form and details)
+     14. Footer
+     15. Back-to-top button
+     16. Fade-in on scroll
+     17. Photo / video viewer (pop-up)
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. COLOURS AND BASE SETTINGS
+   Change the colours here and the whole site follows.
+   --------------------------------------------------------------------- */
+:root {
+  --bg: #0d0d0f;
+  --card: #17171b;
+  --text: #f4f4f5;
+  --muted: #9a9aa3;
+  --gold: #d4a73a;
+  --whatsapp: #25d366;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 70px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. LOGO (used in the navigation bar)
+   --------------------------------------------------------------------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.logo__img {
+  display: block;
+  width: 52px;
+  height: 52px;
+  padding: 6px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: #000;
+  object-fit: contain;
+}
+
+.logo__text {
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.logo__dot {
+  color: var(--gold);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. NAVIGATION BAR AND MENU
+   --------------------------------------------------------------------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 20px;
+  background: rgba(13, 13, 15, 0.92);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #222;
+}
+
+.menu {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+
+.menu::-webkit-scrollbar {
+  display: none;
+}
+
+.menu a {
+  margin-left: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.menu a:hover {
+  color: var(--gold);
+}
+
+
+/* ---------------------------------------------------------------------
+   4. HERO (top banner: slideshow, headline, dots)
+   --------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: 88vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 80px 20px 90px;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* dark layer so the text stays easy to read */
+.hero__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13, 13, 15, 0.55), rgba(13, 13, 15, 0.78) 70%, var(--bg));
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1);
+  transition: opacity 1.5s ease, transform 0s 1.5s;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1.12);
+  transition: opacity 1.5s ease, transform 8s linear;
+}
+
+/* CHANGE THIS: write the file name of each hero photo, inside the image folder */
+.slide--1 { background-image: url("image/background\ 1.jpg"); }
+.slide--2 { background-image: url("image/background\ 2.jpg"); }
+.slide--3 { background-image: url("image/background\ 3.jpg"); }
+.slide--4 { background-image: url("image/background\ 4.jpg"); }
+.slide--5 { background-image: url("image/background\ 5.jpg"); }
+.slide--6 { background-image: url("image/background\ 6.jpg"); }
+.slide--7 { background-image: url("image/background\ 7.jpg"); }
+.slide--8 { background-image: url("image/background\ 8.jpg"); }
+.slide--9 { background-image: url("image/background\ 9.jpg"); }
+
+.hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 900px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 8vw, 68px);
+  line-height: 1.1;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hero h1 em {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.hero p {
+  max-width: 520px;
+  margin: 18px auto 28px;
+  color: #d8d8de;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+}
+
+.hero__dots {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: width 0.3s, background 0.3s;
+}
+
+.dot.on {
+  width: 28px;
+  background: var(--gold);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. BUTTONS (used in hero, contact form and more)
+   --------------------------------------------------------------------- */
+.btn {
+  display: inline-block;
+  margin: 6px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 30px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: #111;
+}
+
+.btn--line {
+  border: 2px solid var(--gold);
+  background: none;
+  color: var(--gold);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. SECTIONS AND TITLES (shared by every section)
+   --------------------------------------------------------------------- */
+.section {
+  max-width: 1100px;
+  margin: auto;
+  padding: 50px 20px;
+}
+
+.section__title {
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+/* small gold line under each title */
+.section__title::after {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 3px;
+  margin-top: 8px;
+  background: var(--gold);
+}
+
+.section--center {
+  text-align: center;
+}
+
+.section--center .section__title::after {
+  margin: 8px auto 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. ABOUT
+   --------------------------------------------------------------------- */
+.lead {
+  max-width: 680px;
+  margin: 0 auto 14px;
+  color: #d0d0d6;
+  font-size: 17px;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. SERVICES (What we do)
+   --------------------------------------------------------------------- */
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.service {
+  padding: 22px;
+  border: 1px solid #26262c;
+  border-radius: 14px;
+  background: var(--card);
+  transition: 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.service:hover,
+.service.touched {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.3);
+  transform: translateY(-4px);
+}
+
+.service__icon {
+  margin-bottom: 10px;
+  font-size: 30px;
+}
+
+.service h3 {
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.service p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. GALLERIES (Photo, Video, Design) AND THEIR CARDS
+   --------------------------------------------------------------------- */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #26262c;
+  border-radius: 14px;
+  background: var(--card);
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card img,
+.card video {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #000;
+  transition: transform 0.4s;
+}
+
+.card figcaption {
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* shadow and lift when hovered (mouse) or touched (iPad) */
+.card:hover,
+.card.touched {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.35);
+  transform: translateY(-6px);
+}
+
+.card:hover img,
+.card.touched img,
+.card:hover video,
+.card.touched video {
+  transform: scale(1.07);
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+/* play button on video cards */
+.card[data-type="video"]::after {
+  content: "▶";
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.65);
+  color: var(--gold);
+  line-height: 48px;
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+
+.card.playing::after {
+  opacity: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   10. HOW WE WORK (numbered steps)
+   --------------------------------------------------------------------- */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.step {
+  padding: 22px;
+  border: 1px solid #26262c;
+  border-radius: 14px;
+  background: var(--card);
+  transition: 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.step:hover,
+.step.touched {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.3);
+  transform: translateY(-4px);
+}
+
+.step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 10px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: #111;
+  font-weight: 800;
+}
+
+.step h3 {
+  margin-bottom: 6px;
+  color: var(--gold);
+  font-size: 17px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+
+/* ---------------------------------------------------------------------
+   11. TEAM (member cards and Download CV button)
+   --------------------------------------------------------------------- */
+.team {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.member {
+  padding: 22px;
+  border: 1px solid #26262c;
+  border-radius: 14px;
+  background: var(--card);
+  transition: 0.25s;
+}
+
+.member:hover,
+.member.touched {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.3);
+  transform: translateY(-4px);
+}
+
+.member h3 {
+  color: var(--gold);
+}
+
+.member p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cv-btn {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 9px 18px;
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.25s, color 0.25s;
+}
+
+.cv-btn:hover,
+.cv-btn:active {
+  background: var(--gold);
+  color: #111;
+}
+
+
+/* ---------------------------------------------------------------------
+   12. FAQ (questions that open and close)
+   --------------------------------------------------------------------- */
+.faq {
+  display: grid;
+  gap: 10px;
+  max-width: 760px;
+}
+
+.faq details {
+  border: 1px solid #26262c;
+  border-radius: 12px;
+  background: var(--card);
+  transition: border-color 0.25s;
+}
+
+.faq details[open] {
+  border-color: var(--gold);
+}
+
+.faq summary {
+  position: relative;
+  padding: 16px 46px 16px 18px;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: 400;
+  transform: translateY(-50%);
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  padding: 0 18px 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+
+/* ---------------------------------------------------------------------
+   13. CONTACT (form on one side, details on the other)
+   --------------------------------------------------------------------- */
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* the form */
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.form__group {
+  display: grid;
+  gap: 6px;
+}
+
+.form label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #2c2c33;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+.form textarea {
+  resize: vertical;
+}
+
+.form .btn {
+  justify-self: start;
+  margin: 6px 0 0;
+}
+
+/* the details (WhatsApp, email, location, hours) */
+.info-list {
+  display: grid;
+  gap: 12px;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border: 1px solid #26262c;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.info__icon {
+  font-size: 24px;
+}
+
+.info strong {
+  display: block;
+  font-size: 14px;
+}
+
+.info a,
+.info__text {
+  color: var(--gold);
+  font-size: 14px;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+
+/* ---------------------------------------------------------------------
+   14. FOOTER
+   --------------------------------------------------------------------- */
+.footer {
+  margin-top: 30px;
+  padding: 44px 20px 30px;
+  border-top: 1px solid #1f1f24;
+  text-align: center;
+}
+
+.footer__logo {
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto;
+  padding: 10px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: #000;
+  object-fit: contain;
+}
+
+.footer p {
+  margin: 8px 0 18px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.social a {
+  padding: 8px 16px;
+  border: 1px solid #2c2c33;
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 13px;
+  text-decoration: none;
+  transition: 0.25s;
+}
+
+.social a:hover,
+.social a:active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+
+/* ---------------------------------------------------------------------
+   15. BACK-TO-TOP BUTTON
+   --------------------------------------------------------------------- */
+/* ---------- FLOATING WHATSAPP BUTTON ---------- */
+.wa-float {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #fff;
+  text-decoration: none;
+  transition: transform 0.2s;
+  animation: wa-pulse 2.4s infinite;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wa-float:hover,
+.wa-float:active {
+  transform: scale(1.08);
+}
+
+/* soft green ring that pulses to draw the eye */
+@keyframes wa-pulse {
+  0%   { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(37, 211, 102, 0.55); }
+  70%  { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 16px rgba(37, 211, 102, 0); }
+  100% { box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), 0 0 0 0 rgba(37, 211, 102, 0); }
+}
+
+/* back-to-top arrow, now sitting just above the WhatsApp button */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 88px;
+  z-index: 50;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #111;
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+.to-top.show {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   16. FADE-IN ON SCROLL (each section slides in)
+   --------------------------------------------------------------------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   17. PHOTO / VIDEO VIEWER (the pop-up when you tap a card)
+   --------------------------------------------------------------------- */
+.viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.92);
+}
+
+.viewer.open {
+  display: flex;
+}
+
+.viewer__media img,
+.viewer__media video {
+  max-width: 100%;
+  max-height: 78vh;
+  border-radius: 10px;
+}
+
+.viewer__caption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.viewer__btn {
+  position: absolute;
+  padding: 12px;
+  border: none;
+  background: none;
+  color: #fff;
+  font-size: 34px;
+  cursor: pointer;
+}
+
+.viewer__close {
+  top: 8px;
+  right: 12px;
+}
+
+.viewer__prev {
+  left: 4px;
+  top: 45%;
+}
+
+.viewer__next {
+  right: 4px;
+  top: 45%;
+}
+/* =====================================================================
+   EXTRA: NEW SECTIONS AND INTERACTIVE EFFECTS (added at the end)
+   ===================================================================== */
+
+
+/* ---------- Scroll progress bar (gold line at the very top) ---------- */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 200;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), #f3d27a);
+  box-shadow: 0 0 10px rgba(212, 167, 58, 0.7);
+  pointer-events: none;
+}
+
+
+/* ---------- Menu: the link of the section you are viewing turns gold ---------- */
+.menu a.is-active {
+  color: var(--gold);
+}
+
+
+/* ---------- Intro line under a section title ---------- */
+.section__intro {
+  max-width: 620px;
+  margin: -6px 0 22px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+
+/* ---------- Experience (timeline) ---------- */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+  padding-left: 28px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(var(--gold), transparent);
+}
+
+.xp {
+  position: relative;
+}
+
+.xp::before {
+  content: "";
+  position: absolute;
+  left: -26px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: var(--bg);
+  transition: transform 0.25s, background 0.25s;
+}
+
+.xp:hover::before {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.xp__card {
+  padding: 18px 20px;
+  border: 1px solid #26262c;
+  border-radius: 14px;
+  background: var(--card);
+  transition: 0.25s;
+}
+
+.xp__card:hover,
+.xp__card.touched {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.3);
+  transform: translateX(4px);
+}
+
+.xp__date {
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.xp__title {
+  margin: 4px 0 2px;
+  font-size: 18px;
+}
+
+.xp__place {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.xp__text {
+  margin-top: 8px;
+  color: #d0d0d6;
+  font-size: 15px;
+}
+
+.xp__who {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border: 1px solid #2c2c33;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+
+/* ---------- Profile (photo, name, role, bio, skills) ---------- */
+.profiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.profile {
+  padding: 28px 22px;
+  border: 1px solid #26262c;
+  border-radius: 16px;
+  background: var(--card);
+  text-align: center;
+  transition: 0.25s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.profile:hover,
+.profile.touched {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.3);
+  transform: translateY(-6px);
+}
+
+.profile__photo {
+  display: block;
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 14px;
+  border: 3px solid var(--gold);
+  border-radius: 50%;
+  background: #000;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.profile:hover .profile__photo,
+.profile.touched .profile__photo {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.profile__name {
+  font-size: 22px;
+}
+
+.profile__role {
+  margin: 2px 0 12px;
+  color: var(--gold);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.profile__bio {
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tag {
+  padding: 5px 12px;
+  border: 1px solid #2c2c33;
+  border-radius: 30px;
+  color: var(--text);
+  font-size: 12px;
+  transition: 0.2s;
+}
+
+.tag:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+
+/* ---------- Gold glow that follows your finger or mouse on cards ---------- */
+.service,
+.step,
+.member,
+.profile,
+.xp__card {
+  position: relative;
+}
+
+.card::before,
+.service::before,
+.step::before,
+.member::before,
+.profile::before,
+.xp__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(212, 167, 58, 0.22), transparent 70%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.card:hover::before,
+.card.touched::before,
+.service:hover::before,
+.service.touched::before,
+.step:hover::before,
+.step.touched::before,
+.member:hover::before,
+.member.touched::before,
+.profile:hover::before,
+.profile.touched::before,
+.xp__card:hover::before,
+.xp__card.touched::before {
+  opacity: 1;
+}
+
+
+/* ---------- Cards pop in one after another when a section appears ---------- */
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(26px) scale(0.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+.reveal.show .services > *,
+.reveal.show .steps > *,
+.reveal.show .gallery > *,
+.reveal.show .team > *,
+.reveal.show .profiles > *,
+.reveal.show .timeline > * {
+  animation: pop-in 0.6s ease backwards;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+
+/* ---------- The gold line under each title grows when it appears ---------- */
+@keyframes grow-line {
+  from { width: 0; }
+  to   { width: 50px; }
+}
+
+.reveal.show .section__title::after {
+  animation: grow-line 0.8s ease 0.15s backwards;
+}
+
+
+/* ---------- Ripple when a button is pressed ---------- */
+.btn,
+.cv-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  transform: scale(0);
+  animation: ripple 0.6s ease-out;
+  pointer-events: none;
+}
+
+@keyframes ripple {
+  to { transform: scale(4); opacity: 0; }
+}
+
+
+/* ---------- Respect people who turn animations off on their device ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .reveal.show .services > *,
+  .reveal.show .steps > *,
+  .reveal.show .gallery > *,
+  .reveal.show .team > *,
+  .reveal.show .profiles > *,
+  .reveal.show .timeline > *,
+  .reveal.show .section__title::after,
+  .ripple {
+    animation: none;
+  }
+}
+
+
+/* ---------- Booking (two fields side by side, date picker, small note) ---------- */
+.form__row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 14px;
+}
+
+.form input[type="date"] {
+  color-scheme: dark;
+  min-height: 48px;
+}
+
+.form select {
+  color-scheme: dark;
+}
+
+.form__note {
+  min-height: 1.4em;
+  color: var(--gold);
+  font-size: 14px;
+}
+
+.form__note.is-error {
+  color: #ff8a80;
+}
+
+.info__text {
+  display: block;
+  color: var(--muted);
+  word-break: normal;
+}
+
+.form :focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+
+
+/* ---------- Booking packages (tabs, cards, extras, summary) ---------- */
+[hidden] {
+  display: none !important;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: 0 0 auto;
+  padding: 10px 18px;
+  border: 1px solid #2c2c33;
+  border-radius: 30px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tab:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.tab[aria-selected="true"] {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #111;
+}
+
+.pkg-intro {
+  max-width: 620px;
+  margin-bottom: 16px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.pkgs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.pkg {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border: 1px solid #26262c;
+  border-radius: 14px;
+  background: var(--card);
+  transition: 0.25s;
+}
+
+.pkg:hover {
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px rgba(212, 167, 58, 0.3);
+  transform: translateY(-4px);
+}
+
+.pkg--top {
+  border-color: var(--gold);
+}
+
+.pkg__tag {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border: 1px solid #2c2c33;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pkg h3 {
+  margin: 10px 0 2px;
+  color: var(--gold);
+  font-size: 22px;
+}
+
+.pkg__price {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.pkg__price small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pkg__blurb {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.pkg ul {
+  display: grid;
+  gap: 6px;
+  margin: 14px 0 18px;
+  list-style: none;
+  color: #d0d0d6;
+  font-size: 14px;
+}
+
+.pkg li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.pkg .btn {
+  margin: auto 0 0;
+  text-align: center;
+}
+
+.pkg-extra {
+  margin-top: 16px;
+  padding: 16px 18px;
+  border: 1px solid #26262c;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.pkg-extra h4 {
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.tags--left {
+  justify-content: flex-start;
+}
+
+.pkg-extra ul {
+  list-style: none;
+  font-size: 14px;
+}
+
+.pkg-extra li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #222;
+  color: var(--muted);
+}
+
+.pkg-extra li:first-child {
+  border-top: none;
+}
+
+.pkg-extra li strong {
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.pkg-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.booking-grid {
+  margin-top: 34px;
+}
+
+.form__label {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.checks {
+  display: grid;
+  gap: 10px;
+}
+
+.form .check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  color: var(--text);
+}
+
+.form .check input {
+  width: auto;
+  accent-color: var(--gold);
+}
+
+.check em {
+  margin-left: auto;
+  color: var(--gold);
+  font-size: 13px;
+  font-style: normal;
+}
+
+.summary {
+  padding: 12px 14px;
+  border: 1px dashed var(--gold);
+  border-radius: 10px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.summary strong {
+  color: var(--text);
+  font-size: 18px;
+}
+
+
+
+/* ---------- Booking extras (comparison table, links, flyers, hints) ---------- */
+.table-wrap {
+  margin-top: 16px;
+  overflow-x: auto;
+  border: 1px solid #26262c;
+  border-radius: 12px;
+}
+
+.cmp {
+  width: 100%;
+  min-width: 540px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.cmp th,
+.cmp td {
+  padding: 10px 14px;
+  border-top: 1px solid #222;
+  text-align: left;
+  vertical-align: top;
+}
+
+.cmp thead th {
+  border-top: none;
+  color: var(--gold);
+}
+
+.cmp tbody th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.pkg-links .cv-btn {
+  margin: 14px 10px 0 0;
+}
+
+.form__hint {
+  margin-top: 4px;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.info__text span {
+  display: block;
+}
+
+.pkg-extra.why {
+  margin-top: 34px;
+}
+
+.why ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 8px;
+  color: #d0d0d6;
+}
+
+.why li::before {
+  content: "✓";
+  margin-right: 8px;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.subhead {
+  margin: 34px 0 4px;
+  font-size: 20px;
+}
+
+.gallery--flyers .card img {
+  height: 260px;
+  object-position: top;
+}
+
+
+
+/* ---------- Book now button (beside the WhatsApp button) ---------- */
+.book-float {
+  position: fixed;
+  right: 84px;
+  bottom: 24px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: 30px;
+  background: var(--gold);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  color: #111;
+  font-size: 15px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.book-float:hover,
+.book-float:active {
+  transform: scale(1.06);
+}
+
+.menu a.menu__book {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back-link:hover {
+  color: var(--gold);
+}
+
+
+
+/* ---------- Reviews and the confirmation page ---------- */
+.review {
+  padding: 12px 0;
+  border-top: 1px solid #222;
+}
+
+.review:first-child {
+  border-top: none;
+}
+
+.review p {
+  color: #d0d0d6;
+  font-size: 14px;
+}
+
+.review strong {
+  display: block;
+  margin-top: 6px;
+  color: var(--gold);
+  font-size: 13px;
+}
+
+.form textarea[readonly] {
+  min-height: 220px;
+  line-height: 1.5;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+
+
+/* ---------- Language button (EN / FR) ---------- */
+.menu {
+  min-width: 0;
+}
+
+.lang-btn {
+  flex: 0 0 auto;
+  padding: 6px 12px;
+  border: 1px solid var(--gold);
+  border-radius: 20px;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.lang-btn:hover,
+.lang-btn:active {
+  background: var(--gold);
+  color: #111;
+}

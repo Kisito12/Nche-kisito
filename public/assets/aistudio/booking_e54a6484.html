@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0d0f">
+  <meta name="description" content="Book a photo shoot, event coverage or birthday coverage with JT Studios in Yaoundé.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="JT Studios">
+  <meta property="og:title" content="Book a session | JT Studios">
+  <meta property="og:description" content="See our photo shoot, event and birthday packages and book your date on WhatsApp.">
+  <!-- When the site is online, also add these two lines with your real web address:
+       <meta property="og:url" content="https://YOUR-ADDRESS/booking.html">
+       <meta property="og:image" content="https://YOUR-ADDRESS/image/IMG_0613.JPG"> -->
+  <title>Book a session | JT Studios</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d0d0f'/%3E%3Ctext x='32' y='42' font-size='28' font-weight='800' text-anchor='middle' fill='%23d4a73a' font-family='Arial'%3EJT%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION BAR ========== -->
+  <nav class="nav">
+    <a class="logo" href="index.html">
+      <img class="logo__img" src="image/IMG_0613.JPG" alt="JT Studios logo">
+      <span class="logo__text">JT<span class="logo__dot">.</span>STUDIOS</span>
+    </a>
+    <div class="menu">
+      <a href="index.html">Home</a>
+      <a href="index.html#services">Services</a>
+      <a href="index.html#photo">Photo</a>
+      <a href="index.html#video">Video</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="menu__book is-active" href="booking.html">Book now</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ========== BOOKING ========== -->
+    <!-- The packages and prices are written in script.js (the PACKAGES block).
+         Change them there and the cards, the form and the WhatsApp message all follow. -->
+    <section class="section reveal show" id="booking">
+      <a class="back-link" href="index.html">&larr; Back to home</a>
+      <h2 class="section__title">Book a session</h2>
+      <p class="section__intro">Pick a package, then send your request. We reply on WhatsApp to confirm the date.</p>
+
+      <div class="tabs" id="pkgTabs" role="tablist" aria-label="Package type"></div>
+      <div id="pkgPanel" role="tabpanel"></div>
+
+      <div class="contact booking-grid">
+
+        <form class="form" id="bookingForm">
+          <div class="form__group">
+            <label for="bname">Your name</label>
+            <input type="text" id="bname" name="name" required placeholder="Your name" autocomplete="name">
+          </div>
+          <div class="form__group">
+            <label for="bservice">What do you want to book?</label>
+            <select id="bservice" name="service"></select>
+          </div>
+          <div class="form__group" data-for="photo event birthday design">
+            <label for="bpkg">Package</label>
+            <select id="bpkg" name="package"></select>
+          </div>
+          <div class="form__group" data-for="event">
+            <label for="bevent">Type of event</label>
+            <select id="bevent" name="event"></select>
+          </div>
+          <div class="form__group" data-for="photo">
+            <label for="bplace">Where?</label>
+            <select id="bplace" name="place"></select>
+          </div>
+          <div class="form__group" data-for="event birthday">
+            <label for="bvenue">Venue or town</label>
+            <input type="text" id="bvenue" name="venue" placeholder="Where will it take place?">
+          </div>
+          <div class="form__group" data-for="birthday">
+            <p class="form__label">Extras (optional)</p>
+            <div class="checks" id="bextras"></div>
+          </div>
+          <div class="form__row">
+            <div class="form__group">
+              <label for="bdate">Preferred date</label>
+              <input type="date" id="bdate" name="date" required>
+              <p class="form__hint" id="busyNote" hidden></p>
+            </div>
+            <div class="form__group" data-for="photo event birthday">
+              <label for="btime">Best time</label>
+              <select id="btime" name="time">
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Evening</option>
+                <option>Any time</option>
+              </select>
+            </div>
+          </div>
+          <div class="form__group">
+            <label for="bmsg">Details (optional)</label>
+            <textarea id="bmsg" name="message" rows="4" placeholder="Tell us what you have in mind"></textarea>
+          </div>
+          <div class="summary" id="bsummary" aria-live="polite"></div>
+          <button type="submit" class="btn btn--gold">Send booking request</button>
+          <p class="form__note" id="bookingNote" role="status"></p>
+        </form>
+
+        <div class="info-list">
+          <div class="info">
+            <span class="info__icon">📅</span>
+            <div>
+              <strong>1. Send your request</strong>
+              <span class="info__text">Pick the package, the date and the time that suits you.</span>
+            </div>
+          </div>
+          <div class="info">
+            <span class="info__icon">💬</span>
+            <div>
+              <strong>2. We reply on WhatsApp</strong>
+              <span class="info__text">We check that the date is free and confirm the price with you.</span>
+            </div>
+          </div>
+          <div class="info">
+            <span class="info__icon">✅</span>
+            <div>
+              <strong>3. We confirm your date</strong>
+              <span class="info__text">Your request alone does not hold the date. Birthday bookings are confirmed with a 50% deposit.</span>
+            </div>
+          </div>
+          <div class="info">
+            <span class="info__icon">📞</span>
+            <div>
+              <strong>Prefer to call?</strong>
+              <span class="info__text">
+                <a href="tel:+237651947176">651 947 176</a> (calls)<br>
+                <a href="tel:+237650241568">650 241 568</a> (calls and WhatsApp)<br>
+                <a href="tel:+237687570495">687 570 495</a> (calls)
+              </span>
+            </div>
+          </div>
+          <!-- Filled from PAYMENT in script.js. It stays hidden until you add your payment details. -->
+          <div class="info" id="payInfo" hidden>
+            <span class="info__icon">💳</span>
+            <div>
+              <strong>How to pay</strong>
+              <span class="info__text"></span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="pkg-extra why">
+        <h4>Why choose JT Studio</h4>
+        <ul>
+          <li>Professional and experienced team</li>
+          <li>High-quality photos and cinematic videos</li>
+          <li>Creative and personalized coverage</li>
+          <li>Fast and reliable delivery</li>
+          <li>Affordable and premium options</li>
+        </ul>
+      </div>
+
+      <!-- Filled from REVIEWS in booking.js. It stays hidden until you add real reviews. -->
+      <div class="pkg-extra" id="reviewsBox" hidden>
+        <h4>What our clients say</h4>
+        <div id="reviewList"></div>
+      </div>
+
+      <h3 class="subhead">Our package flyers</h3>
+      <p class="pkg-note">Tap a flyer to open it full size.</p>
+      <div class="gallery gallery--flyers">
+        <figure class="card">
+          <a href="image/flyer-photo-shoot.jpeg" target="_blank" rel="noopener"><img src="image/flyer-photo-shoot.jpeg" alt="JT Studio photo shoot packages flyer"></a>
+          <figcaption>Photo shoot packages</figcaption>
+        </figure>
+        <figure class="card">
+          <a href="image/flyer-events.jpeg" target="_blank" rel="noopener"><img src="image/flyer-events.jpeg" alt="JT Studio event coverage packages flyer"></a>
+          <figcaption>Event coverage packages</figcaption>
+        </figure>
+        <figure class="card">
+          <a href="image/flyer-birthday.jpeg" target="_blank" rel="noopener"><img src="image/flyer-birthday.jpeg" alt="JT Studio birthday coverage packages flyer"></a>
+          <figcaption>Birthday coverage packages</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+   <!-- ========== FLOATING WHATSAPP BUTTON ========== -->
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+  <footer class="footer">
+    <!-- CHANGE THIS: same logo file name as in the menu -->
+    <img class="footer__logo" src="image/IMG_0613.JPG" alt="JT Studios logo">
+    <p>Photo &middot; Video &middot; Logos &middot; Flyers &middot; Websites</p>
+    <!-- CHANGE THIS: replace each # with your real page link -->
+    <div class="social">
+      <a href="https://www.instagram.com/jt_studio639?gwpx=Ym5iejNkYjdhZ2V1&amp;utm_source=qr" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/share/1CfedQ93aM/?mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.tiktok.com/@jt_studio639?_r=1&amp;_t=ZS-9Bs7igQqqav" target="_blank" rel="noopener">TikTok</a>
+      <a href="#" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <small>&copy; <span id="year"></span> JT Studios. All rights reserved.</small>
+  </footer>
+
+  <!-- ========== BOOK NOW BUTTON (sits beside the WhatsApp button) ========== -->
+  <a class="book-float" href="booking.html">Book now</a>
+
+  <!-- ========== BACK-TO-TOP BUTTON ========== -->
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">&uarr;</button>
+
+  <script src="booking.js?v=7"></script>
+  <script>
+    // If the booking code did not start, say so instead of showing empty lists.
+    if (!window.JT_BOOKING) {
+      var box = document.getElementById('pkgPanel');
+      if (box) {
+        box.innerHTML = '<p class="pkg-note" style="color:#ff8a80">The booking packages could not load. Make sure booking.js is in the same folder as booking.html, then reload the page.</p>';
+      }
+    }
+  </script>
+  <script src="lang.js?v=7"></script>
+</body>
+</html>

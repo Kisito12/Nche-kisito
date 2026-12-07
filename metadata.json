@@ -1,0 +1,8 @@
+{
+  "name": "JT Studios",
+  "description": "JT Studios creative agency portfolio, session booking, and post-editing media management dashboard in Yaounde.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
